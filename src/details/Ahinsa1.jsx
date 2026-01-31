@@ -76,102 +76,108 @@ const Ahinsa1 = () => {
         </p>
       </div>
 
-      {/* ✅ Premium Mosaic Gallery */}
-      <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* ✅ Left Big Image */}
-        <button
-          onClick={() => setSelected(gallery[0])}
-          className="lg:col-span-7 relative overflow-hidden rounded-[28px] shadow-xl group focus:outline-none border border-gray-200"
-        >
+      {/* ✅ Premium Mosaic Gallery (Landscape Optimized) */}
+    <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      {/* ✅ Left Big Landscape Image */}
+      <button
+        onClick={() => setSelected(gallery[0])}
+        className="lg:col-span-7 relative overflow-hidden rounded-[28px] shadow-xl group border border-gray-200"
+      >
+        <div className="aspect-video w-full">
           <img
             src={gallery[0].image}
             alt={gallery[0].label}
             loading="lazy"
-            className="w-full h-[520px] object-cover transition duration-700 group-hover:scale-[1.06]"
+            className="w-full h-full object-contain bg-black/5 transition duration-700 group-hover:scale-[1.03]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-          <div className="absolute top-5 left-5">
-            <span className="px-4 py-2 rounded-full bg-white/15 border border-white/20 text-white text-sm font-extrabold backdrop-blur-md">
-              📸 {gallery.length} Photos
-            </span>
-          </div>
-          <div className="absolute bottom-6 left-6 right-6 text-white text-left">
-            <p className="text-sm opacity-90 font-bold">{gallery[0].label}</p>
-            <h2 className="text-2xl md:text-3xl font-extrabold mt-1">
-              A Premium Green Valley Lifestyle
-            </h2>
-          </div>
-        </button>
+        </div>
 
-        {/* ✅ Right Side Mosaic */}
-        <div className="lg:col-span-5 grid grid-cols-2 gap-5">
-          {gallery.slice(1, 5).map((item, idx) => (
-            <button
-              key={idx}
-              onClick={() => setSelected(item)}
-              className="relative overflow-hidden rounded-[24px] shadow-lg group focus:outline-none border border-gray-200"
-            >
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+
+        <div className="absolute top-5 left-5">
+          <span className="px-4 py-2 rounded-full bg-white/15 border border-white/20 text-white text-sm font-extrabold backdrop-blur-md">
+            📸 {gallery.length} Photos
+          </span>
+        </div>
+
+        <div className="absolute bottom-6 left-6 right-6 text-white text-left">
+          <p className="text-sm opacity-90 font-bold">{gallery[0].label}</p>
+          <h2 className="text-2xl md:text-3xl font-extrabold mt-1">
+            A Premium Green Valley Lifestyle
+          </h2>
+        </div>
+      </button>
+
+      {/* ✅ Right Landscape Images */}
+      <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {gallery.slice(1, 5).map((item, idx) => (
+          <button
+            key={idx}
+            onClick={() => setSelected(item)}
+            className="relative overflow-hidden rounded-[24px] shadow-lg group border border-gray-200"
+          >
+            <div className="aspect-video">
               <img
                 src={item.image}
                 alt={item.label}
                 loading="lazy"
-                className="w-full h-[250px] object-cover transition duration-700 group-hover:scale-[1.08]"
+                className="w-full h-full object-contain bg-black/5 transition duration-700 group-hover:scale-[1.05]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-95" />
+            </div>
 
-              <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition duration-300">
-                <span className="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-extrabold border border-white/15">
-                  🔍 View
-                </span>
-              </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-              <div className="absolute bottom-3 left-3 right-3">
-                <p className="truncate px-3 py-1.5 rounded-full bg-white/15 border border-white/15 backdrop-blur-md text-white text-xs font-extrabold text-left">
-                  {item.label}
-                </p>
-              </div>
-            </button>
-          ))}
-        </div>
+            <div className="absolute bottom-3 left-3 right-3">
+              <p className="truncate px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-extrabold">
+                {item.label}
+              </p>
+            </div>
+          </button>
+        ))}
+      </div>
 
-        {/* ✅ Bottom Row - 5 Small Images */}
-        <div className="lg:col-span-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
-          {gallery.slice(5).map((item, idx) => {
-            const isLast = idx === gallery.slice(5).length - 1;
-            return (
-              <button
-                key={idx}
-                onClick={() => setSelected(item)}
-                className="relative overflow-hidden rounded-[24px] shadow-lg group focus:outline-none border border-gray-200"
-              >
+      {/* ✅ Bottom Landscape Row */}
+      <div className="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+        {gallery.slice(5).map((item, idx) => {
+          const isLast = idx === gallery.slice(5).length - 1;
+
+          return (
+            <button
+              key={idx}
+              onClick={() => setSelected(item)}
+              className="relative overflow-hidden rounded-[24px] shadow-lg group border border-gray-200"
+            >
+              <div className="aspect-video">
                 <img
                   src={item.image}
                   alt={item.label}
                   loading="lazy"
-                  className="w-full h-[180px] object-cover transition duration-700 group-hover:scale-[1.1]"
+                  className="w-full h-full object-contain bg-black/5 transition duration-700 group-hover:scale-[1.05]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-95" />
+              </div>
 
-                {isLast && (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="px-5 py-2 rounded-full bg-white/15 backdrop-blur-md text-white font-extrabold border border-white/20">
-                      + More Photos
-                    </span>
-                  </div>
-                )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-                {!isLast && (
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <p className="truncate px-3 py-1.5 rounded-full bg-white/15 border border-white/15 backdrop-blur-md text-white text-xs font-extrabold text-left">
-                      {item.label}
-                    </p>
-                  </div>
-                )}
-              </button>
-            );
-          })}
-        </div>
+              {isLast ? (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="px-5 py-2 rounded-full bg-white/20 backdrop-blur-md text-white font-extrabold border border-white/25">
+                    + More Photos
+                  </span>
+                </div>
+              ) : (
+                <div className="absolute bottom-3 left-3 right-3">
+                  <p className="truncate px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-extrabold">
+                    {item.label}
+                  </p>
+                </div>
+              )}
+            </button>
+          );
+        })}
       </div>
+    </div>
+
 
       {/* ✅ Location Advantage Section */}
       <div className="mt-12 rounded-3xl bg-gradient-to-br from-green-700 to-emerald-500 border shadow-xl p-7 text-white">
